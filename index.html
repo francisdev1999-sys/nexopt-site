@@ -102,10 +102,13 @@
   .ml-lead { font-size:clamp(19px, 1.7vw, 27px); line-height:1.4; margin-bottom:24px; max-width:24ch; }
   .wall { justify-content:center; gap:clamp(30px, 6vh, 64px); padding-top:max(20vh, 150px); padding-bottom:14vh; }
   .films { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:clamp(26px, 3vw, 44px) clamp(12px, 1.4vw, 22px); }
-  .film { grid-column:span 6; text-decoration:none; display:block; } .film.tall { grid-column:span 3; }
+  .film { grid-column:span 6; } .film a { text-decoration:none; display:block; } .clip { position:relative; }
+  .snd { position:absolute; inset:0; width:100%; border:0; background:none; color:var(--bone); cursor:pointer; display:flex; align-items:flex-end; justify-content:flex-start; padding:12px; font-size:0; }   /* the whole picture is the sound button */
+  .snd::before { content:"Sound on"; font-size:11px; letter-spacing:.09em; padding:9px 12px; background:rgba(0,0,0,.78); } .snd[aria-pressed=true]::before { content:"Sound off"; background:var(--bone); color:#000; }
+  .pj:not(.on) .snd { visibility:hidden; } .film.tall { grid-column:span 3; }
   .film video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--panel); } .film.tall video { aspect-ratio:9/16; }
   .film .t { display:block; margin-top:13px; font-size:clamp(16px, 1.25vw, 20px); line-height:1.35; } .film .v { display:block; margin-top:7px; color:var(--dim); }
-  .film:hover .t { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  .film a:hover .t { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
   .price { justify-content:center; gap:clamp(34px, 6vh, 64px); padding-top:max(20vh, 150px); padding-bottom:12vh; }
   .offers { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
   .offer { padding:30px 24px 34px 0; border-bottom:1px solid var(--line); } .offer + .offer { padding-left:clamp(20px, 3vw, 48px); border-left:1px solid var(--line); }
@@ -177,21 +180,21 @@
   <section class="ch pj" id="animation" data-form="screen" data-track=".shot">
     <article class="proj"><div class="meta"><span class="mono tag">// [ <b>Animation videos</b> ]</span><h3>Give us any topic. We&rsquo;ll animate it.</h3>
         <p class="ml-lead" lang="ml">വിഷയം നിങ്ങളുടേത്. ആനിമേഷൻ ഞങ്ങളുടേത്.</p>
-        <ul class="feats mono"><li>Our own 2D animation engine</li><li>Our own custom rendering</li><li>1 minute: ₹500</li><li>3 minutes: ₹1,000</li></ul>
+        <ul class="feats mono"><li>Our own 2D engine and rendering</li><li>Custom sound, commercially licensed</li><li>1 minute: ₹500</li><li>3 minutes: ₹1,000</li></ul>
         <a class="key mono" href="#order">See prices</a></div>
-      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/films/kerala-3026.jpg" data-src="work/films/kerala-3026.mp4" aria-label="Clip from our animated film about Kerala in the year 3026"></video></div></article>
+      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/films/kerala-3026.jpg" data-src="work/films/kerala-3026.mp4" aria-label="Clip from our animated film about Kerala in the year 3026"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div></article>
   </section>
   <section class="ch panel wall" data-form="dust">
     <div><span class="mono tag">[ // <b>Why Verse Malayalam</b>, our own channel ]</span><h2>Watched over 13.8 lakh times.</h2></div>
     <div class="films">
-      <a class="film" href="https://www.youtube.com/watch?v=-0zppbR_A_Y" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/first-christian.jpg" data-src="work/films/first-christian.mp4" aria-hidden="true"></video><span class="t" lang="ml">കേരളത്തിലെ ആദ്യത്തെ ക്രിസ്ത്യാനി ആരായിരുന്നു?</span><span class="mono v">1.37 lakh views</span></a>
-      <a class="film" href="https://www.youtube.com/watch?v=zfBTbE3xC28" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/kerala-1826.jpg" data-src="work/films/kerala-1826.mp4" aria-hidden="true"></video><span class="t" lang="ml">1826-ലെ കേരളം: 200 വർഷം മുമ്പത്തെ ഒരു ദിവസം</span><span class="mono v">1.25 lakh views</span></a>
-      <a class="film tall" href="https://www.youtube.com/shorts/Ol3tKOJZNHY" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/bread-eraser.jpg" data-src="work/films/bread-eraser.mp4" aria-hidden="true"></video><span class="t" lang="ml">പണ്ട് റബ്ബറിന് പകരം ബ്രെഡ് ഉപയോഗിച്ചിരുന്നത് എന്തിനാണ്?</span><span class="mono v">28,100 views</span></a>
-      <a class="film tall" href="https://www.youtube.com/shorts/2SjaNLOkaiU" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/soap-story.jpg" data-src="work/films/soap-story.mp4" aria-hidden="true"></video><span class="t" lang="ml">ഒരു വൈദ്യൻ ഉണ്ടാക്കിയ സോപ്പ് എങ്ങനെ ഇന്ത്യ മുഴുവൻ പ്രശസ്തമായി?</span><span class="mono v">20,000 views</span></a>
-      <a class="film tall" href="https://www.youtube.com/shorts/XeuApkQAl98" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/fish-thirst.jpg" data-src="work/films/fish-thirst.mp4" aria-hidden="true"></video><span class="t" lang="ml">വെള്ളത്തിൽ ജീവിക്കുന്ന മീനുകൾക്ക് ദാഹിക്കുമോ?</span><span class="mono v">17,600 views</span></a>
-      <a class="film tall" href="https://www.youtube.com/shorts/fjFoxgQXB2Q" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/footwear-story.jpg" data-src="work/films/footwear-story.mp4" aria-hidden="true"></video><span class="t" lang="ml">കോട്ടയത്ത് തുടങ്ങിയ ഒരു ചെരുപ്പ് കമ്പനി എങ്ങനെ ഇന്ത്യ മുഴുവൻ വളർന്നു?</span><span class="mono v">14,900 views</span></a>
+      <div class="film"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/first-christian.jpg" data-src="work/films/first-christian.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/watch?v=-0zppbR_A_Y" target="_blank" rel="noopener"><span class="t" lang="ml">കേരളത്തിലെ ആദ്യത്തെ ക്രിസ്ത്യാനി ആരായിരുന്നു?</span><span class="mono v">1.37 lakh views</span></a></div>
+      <div class="film"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/kerala-1826.jpg" data-src="work/films/kerala-1826.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/watch?v=zfBTbE3xC28" target="_blank" rel="noopener"><span class="t" lang="ml">1826-ലെ കേരളം: 200 വർഷം മുമ്പത്തെ ഒരു ദിവസം</span><span class="mono v">1.25 lakh views</span></a></div>
+      <div class="film tall"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/bread-eraser.jpg" data-src="work/films/bread-eraser.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/shorts/Ol3tKOJZNHY" target="_blank" rel="noopener"><span class="t" lang="ml">പണ്ട് റബ്ബറിന് പകരം ബ്രെഡ് ഉപയോഗിച്ചിരുന്നത് എന്തിനാണ്?</span><span class="mono v">28,100 views</span></a></div>
+      <div class="film tall"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/soap-story.jpg" data-src="work/films/soap-story.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/shorts/2SjaNLOkaiU" target="_blank" rel="noopener"><span class="t" lang="ml">ഒരു വൈദ്യൻ ഉണ്ടാക്കിയ സോപ്പ് എങ്ങനെ ഇന്ത്യ മുഴുവൻ പ്രശസ്തമായി?</span><span class="mono v">20,000 views</span></a></div>
+      <div class="film tall"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/fish-thirst.jpg" data-src="work/films/fish-thirst.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/shorts/XeuApkQAl98" target="_blank" rel="noopener"><span class="t" lang="ml">വെള്ളത്തിൽ ജീവിക്കുന്ന മീനുകൾക്ക് ദാഹിക്കുമോ?</span><span class="mono v">17,600 views</span></a></div>
+      <div class="film tall"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/footwear-story.jpg" data-src="work/films/footwear-story.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/shorts/fjFoxgQXB2Q" target="_blank" rel="noopener"><span class="t" lang="ml">കോട്ടയത്ത് തുടങ്ങിയ ഒരു ചെരുപ്പ് കമ്പനി എങ്ങനെ ഇന്ത്യ മുഴുവൻ വളർന്നു?</span><span class="mono v">14,900 views</span></a></div>
     </div>
-    <div class="incl"><p class="just">Every clip is from a film we made for our own channel. View counts from YouTube, 23 December 2026. The film at the top, Kerala in 3026, has 3.35 lakh views.</p>
+    <div class="incl"><p class="just">Tap a picture to hear it. Every clip is from a film we made for our own channel. View counts from YouTube, 23 December 2026. The film at the top, Kerala in 3026, has 3.35 lakh views.</p>
       <a class="key mono" href="https://www.youtube.com/@WHY-VERSEMalayalam" target="_blank" rel="noopener">Watch the channel</a></div>
   </section>
   <section class="ch panel price" id="order" data-form="dust">
@@ -200,7 +203,7 @@
       <div class="offer"><span class="mono">1 minute video</span><div class="amt">₹500</div><p>For Reels, Shorts and WhatsApp status. One idea, one offer or one product.</p></div>
       <div class="offer"><span class="mono">3 minute video</span><div class="amt">₹1,000</div><p>For YouTube, your website or a screen in your shop. The full story, explained properly.</p></div>
     </div>
-    <div class="incl"><p class="just">Both include the script, Malayalam narration, animation, music and sound effects. Tall for phones or wide for YouTube, you choose.</p>
+    <div class="incl"><p class="just">Both include the script, Malayalam narration, animation and original music. The sound is designed for your video with real recorded effects, licensed for commercial use. Tall for phones or wide for YouTube, you choose.</p>
       <a class="key mono" href="mailto:nexoptinnovations@gmail.com?subject=Animation%20video&amp;body=My%20topic%3A%20%0ALength%20(1%20or%203%20minutes)%3A%20%0AMy%20business%3A%20%0APhone%3A%20">Email us your topic</a></div>
   </section>
 
@@ -320,12 +323,18 @@ const stills = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersec
 document.querySelectorAll('video[data-poster]').forEach(v => stills.observe(v));
 const tall = new Set(), reading = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tall.add(e.target) : tall.delete(e.target)); document.documentElement.classList.toggle('reading', tall.size > 0); }, { rootMargin: '-12% 0px -70% 0px' });
 document.querySelectorAll('#animation, .wall, .price').forEach(c => reading.observe(c));
-const onWall = new Set(); let settle = 0, rolling = false;
+let loud = null; const onWall = new Set(); let settle = 0, rolling = false;
 const playWall = () => { rolling = false; if (still) return; onWall.forEach(v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); };
 const wait = () => { clearTimeout(settle); settle = setTimeout(playWall, 220); };
 const reel = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) onWall.add(e.target); else { onWall.delete(e.target); e.target.pause(); } }); wait(); }, { threshold: .35 });
 document.querySelectorAll('.film video').forEach(v => reel.observe(v));
-addEventListener('scroll', () => { if (!onWall.size && !rolling) return; if (!rolling) { rolling = true; onWall.forEach(v => v.pause()); } wait(); }, { passive: true });
+addEventListener('scroll', () => { if (!onWall.size && !rolling) return; if (!rolling) { rolling = true; onWall.forEach(v => { if (v !== loud) v.pause(); }); } wait(); }, { passive: true });
+/* sound: one clip at a time, only after a tap; it starts from its first word and goes quiet when it leaves the screen */
+function quiet() { if (!loud) return; const v = loud; loud = null; v.muted = true; v.parentElement.querySelector('.snd').setAttribute('aria-pressed', 'false'); if (still) v.pause(); }
+document.querySelectorAll('.snd').forEach(b => { const v = b.parentElement.querySelector('video');
+  b.addEventListener('click', () => { if (loud === v) return quiet(); quiet(); if (!v.src) v.src = v.dataset.src; loud = v; v.muted = false; v.currentTime = 0; b.setAttribute('aria-pressed', 'true'); v.play().catch(quiet); });
+  v.addEventListener('pause', () => { if (loud === v) quiet(); }); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
 
 /* ------------------------------------------------------------------
    The dust. One cloud of points. Each chapter names a form; between chapters
