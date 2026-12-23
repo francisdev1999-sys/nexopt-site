@@ -359,7 +359,7 @@ if (renderer) {
       const dd = g.getImageData(0, 0, cw, chh).data, pp = [], small = lh + 218; for (let j = 0; j < cw * chh; j++) if (dd[j * 4 + 3] > 120) { pp.push(j); if (j / cw > small) pp.push(j, j, j, j); }   // the small line gets extra grains so it stays readable
       const uu = 2.55 / 520, top = lh + 60; FORMS.lockup = P(() => { const j = pp[(rnd() * pp.length) | 0], X = j % cw, Y = (j / cw) | 0, o = j * 4, gg = Y > small ? 1.7 : Y > top ? 1.25 : 1.9;
         return [(X + rnd() - cw / 2) * uu, (chh / 2 - Y - rnd()) * uu, (rnd() - .5) * .04, 1, dd[o] / 255 * gg, dd[o + 1] / 255 * gg, dd[o + 2] / 255 * gg]; }); }
-    seg = -1; ready = true; if (woke) t0 = performance.now(); }; art.src = 'logo-mark.png';
+    seg = -1; ready = true; if (woke) t0 = performance.now(); else setTimeout(() => wake(), 900); }; art.src = 'logo-mark.png';   // a short beat as loose dust, then it gathers on its own
 
   const namebox = document.getElementById('namebox');
   const chapters = [...document.querySelectorAll('.ch')], readout = document.getElementById('readout');
