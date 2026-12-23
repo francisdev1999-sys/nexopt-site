@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nexopt: websites, apps, software and automation</title>
+<title>Nexopt: Malayalam animation videos, websites, apps and software</title>
 <link rel="canonical" href="https://nexopt.in/">
-<meta property="og:title" content="Nexopt Innovations: websites, apps, software and automation">
-<meta property="og:description" content="Nexopt builds websites, apps, custom software and automation.">
+<meta property="og:title" content="Nexopt: Malayalam animation videos, websites and apps">
+<meta property="og:description" content="Custom 2D animation videos in Malayalam on any topic: 1 minute ₹500, 3 minutes ₹1,000. Nexopt also builds websites, apps and custom software.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexopt.in/">
 <meta property="og:image" content="https://nexopt.in/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Nexopt builds websites, apps, custom software and automation.">
+<meta name="description" content="Custom 2D animation videos in Malayalam on any topic: 1 minute ₹500, 3 minutes ₹1,000. Nexopt also builds websites, apps and custom software.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
     --void:#000;            /* space */
@@ -96,6 +96,23 @@
   .steps .no { color:var(--dim); } .steps b { font-weight:400; font-size:22px; letter-spacing:-.03em; margin-top:auto; text-transform:uppercase; }
   .steps p { margin-top:10px; font-family:var(--mono); font-weight:300; font-size:10.5px; line-height:1.5; letter-spacing:.05em; text-transform:uppercase; color:var(--dim); }
 
+  /* ---------- animation studio ---------- */
+  [lang=ml] { font-family:"Anek Malayalam", "Malayalam Sangam MN", var(--sans); letter-spacing:0; text-transform:none; }
+  .readout { transition:opacity .4s; } .reading .readout { opacity:0; }   /* the readout steps aside while tall content is being read */
+  .ml-lead { font-size:clamp(19px, 1.7vw, 27px); line-height:1.4; margin-bottom:24px; max-width:24ch; }
+  .wall { justify-content:center; gap:clamp(30px, 6vh, 64px); padding-top:max(20vh, 150px); padding-bottom:14vh; }
+  .films { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:clamp(26px, 3vw, 44px) clamp(12px, 1.4vw, 22px); }
+  .film { grid-column:span 6; text-decoration:none; display:block; } .film.tall { grid-column:span 3; }
+  .film video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--panel); } .film.tall video { aspect-ratio:9/16; }
+  .film .t { display:block; margin-top:13px; font-size:clamp(16px, 1.25vw, 20px); line-height:1.35; } .film .v { display:block; margin-top:7px; color:var(--dim); }
+  .film:hover .t { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  .price { justify-content:center; gap:clamp(34px, 6vh, 64px); padding-top:max(20vh, 150px); padding-bottom:12vh; }
+  .offers { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+  .offer { padding:30px 24px 34px 0; border-bottom:1px solid var(--line); } .offer + .offer { padding-left:clamp(20px, 3vw, 48px); border-left:1px solid var(--line); }
+  .offer .amt { font-size:clamp(64px, 11vw, 190px); letter-spacing:-.035em; line-height:.95; margin:14px 0 18px; }
+  .offer p { color:#cfcfcc; font-size:clamp(16px, 1.2vw, 19px); line-height:1.5; max-width:34ch; }
+  .incl { display:flex; flex-wrap:wrap; gap:30px clamp(30px, 6vw, 100px); align-items:center; justify-content:space-between; } .incl .just { max-width:52ch; text-align:left; }
+
   .whead { min-height:70vh; min-height:70svh; }
   .pj { justify-content:center; min-height:120vh; }
   .apps { justify-content:center; padding-top:max(22vh, 180px); padding-bottom:16vh; }
@@ -125,6 +142,8 @@
     .pj { padding-top:100px; padding-bottom:15vh; } .proj h3 { margin-bottom:14px; } .feats { margin-bottom:14px; }
     .end { justify-content:flex-end; padding-bottom:9vh; gap:22px; } .legal { margin-top:3vh; }
     .just { font-size:11.5px; }
+    #animation .shot { margin-top:22px; }
+    .film { grid-column:span 12; } .film.tall { grid-column:span 6; } .wall, .price { padding-top:116px; }
   }
 </style>
 </head>
@@ -136,6 +155,7 @@
   <a class="brand" href="#top">Nexopt</a>
   <span class="mono clock" id="clock">Kerala, IN <b>--:--:--</b></span>
   <nav class="nav mono" aria-label="Main">
+    <a href="#animation">Animation</a>
     <a href="#services">Services</a>
     <a href="#work">Work</a>
   </nav>
@@ -147,11 +167,41 @@
 <main id="top">
   <section class="ch center name" data-form="lockup" data-ym=".05">
     <div class="namebox" id="namebox"><p class="co sr">Nexopt Innovations Private Limited</p>
-    <p class="just">Websites, apps, custom software and automation.</p></div>
+    <p class="just">Animation videos, websites, apps and custom software.</p></div>
   </section>
 
   <section class="ch" data-form="logo" data-x="1.02" data-s=".9">
     <h1>We build what&rsquo;s next, then optimize it.</h1>
+  </section>
+
+  <section class="ch pj" id="animation" data-form="screen" data-track=".shot">
+    <article class="proj"><div class="meta"><span class="mono tag">// [ <b>Animation videos</b> ]</span><h3>Give us any topic. We&rsquo;ll animate it.</h3>
+        <p class="ml-lead" lang="ml">വിഷയം നിങ്ങളുടേത്. ആനിമേഷൻ ഞങ്ങളുടേത്.</p>
+        <ul class="feats mono"><li>Our own 2D animation engine</li><li>Our own custom rendering</li><li>1 minute: ₹500</li><li>3 minutes: ₹1,000</li></ul>
+        <a class="key mono" href="#order">See prices</a></div>
+      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/films/kerala-3026.jpg" data-src="work/films/kerala-3026.mp4" aria-label="Clip from our animated film about Kerala in the year 3026"></video></div></article>
+  </section>
+  <section class="ch panel wall" data-form="dust">
+    <div><span class="mono tag">[ // <b>Why Verse Malayalam</b>, our own channel ]</span><h2>Watched over 13.8 lakh times.</h2></div>
+    <div class="films">
+      <a class="film" href="https://www.youtube.com/watch?v=-0zppbR_A_Y" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/first-christian.jpg" data-src="work/films/first-christian.mp4" aria-hidden="true"></video><span class="t" lang="ml">കേരളത്തിലെ ആദ്യത്തെ ക്രിസ്ത്യാനി ആരായിരുന്നു?</span><span class="mono v">1.37 lakh views</span></a>
+      <a class="film" href="https://www.youtube.com/watch?v=zfBTbE3xC28" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/kerala-1826.jpg" data-src="work/films/kerala-1826.mp4" aria-hidden="true"></video><span class="t" lang="ml">1826-ലെ കേരളം: 200 വർഷം മുമ്പത്തെ ഒരു ദിവസം</span><span class="mono v">1.25 lakh views</span></a>
+      <a class="film tall" href="https://www.youtube.com/shorts/Ol3tKOJZNHY" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/bread-eraser.jpg" data-src="work/films/bread-eraser.mp4" aria-hidden="true"></video><span class="t" lang="ml">പണ്ട് റബ്ബറിന് പകരം ബ്രെഡ് ഉപയോഗിച്ചിരുന്നത് എന്തിനാണ്?</span><span class="mono v">28,100 views</span></a>
+      <a class="film tall" href="https://www.youtube.com/shorts/2SjaNLOkaiU" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/soap-story.jpg" data-src="work/films/soap-story.mp4" aria-hidden="true"></video><span class="t" lang="ml">ഒരു വൈദ്യൻ ഉണ്ടാക്കിയ സോപ്പ് എങ്ങനെ ഇന്ത്യ മുഴുവൻ പ്രശസ്തമായി?</span><span class="mono v">20,000 views</span></a>
+      <a class="film tall" href="https://www.youtube.com/shorts/XeuApkQAl98" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/fish-thirst.jpg" data-src="work/films/fish-thirst.mp4" aria-hidden="true"></video><span class="t" lang="ml">വെള്ളത്തിൽ ജീവിക്കുന്ന മീനുകൾക്ക് ദാഹിക്കുമോ?</span><span class="mono v">17,600 views</span></a>
+      <a class="film tall" href="https://www.youtube.com/shorts/fjFoxgQXB2Q" target="_blank" rel="noopener"><video muted loop playsinline preload="none" data-poster="work/films/footwear-story.jpg" data-src="work/films/footwear-story.mp4" aria-hidden="true"></video><span class="t" lang="ml">കോട്ടയത്ത് തുടങ്ങിയ ഒരു ചെരുപ്പ് കമ്പനി എങ്ങനെ ഇന്ത്യ മുഴുവൻ വളർന്നു?</span><span class="mono v">14,900 views</span></a>
+    </div>
+    <div class="incl"><p class="just">Every clip is from a film we made for our own channel. View counts from YouTube, 23 December 2026. The film at the top, Kerala in 3026, has 3.35 lakh views.</p>
+      <a class="key mono" href="https://www.youtube.com/@WHY-VERSEMalayalam" target="_blank" rel="noopener">Watch the channel</a></div>
+  </section>
+  <section class="ch panel price" id="order" data-form="dust">
+    <div><span class="mono tag">[ // <b>Prices</b> ]</span><h2>Any topic. Two prices.</h2></div>
+    <div class="offers">
+      <div class="offer"><span class="mono">1 minute video</span><div class="amt">₹500</div><p>For Reels, Shorts and WhatsApp status. One idea, one offer or one product.</p></div>
+      <div class="offer"><span class="mono">3 minute video</span><div class="amt">₹1,000</div><p>For YouTube, your website or a screen in your shop. The full story, explained properly.</p></div>
+    </div>
+    <div class="incl"><p class="just">Both include the script, Malayalam narration, animation, music and sound effects. Tall for phones or wide for YouTube, you choose.</p>
+      <a class="key mono" href="mailto:nexoptinnovations@gmail.com?subject=Animation%20video&amp;body=My%20topic%3A%20%0ALength%20(1%20or%203%20minutes)%3A%20%0AMy%20business%3A%20%0APhone%3A%20">Email us your topic</a></div>
   </section>
 
   <section class="ch svc" id="services" data-form="browser">
@@ -203,19 +253,19 @@
     <article class="proj"><div class="meta"><span class="mono tag">// [ <b>Shopify store</b> ]</span><h3>Joe Luxe</h3>
         <ul class="feats mono"><li>Scroll reveals</li><li>Real-photo card hover</li><li>Drag to compare</li><li>15 features built</li></ul>
         <a class="key mono" href="https://joeluxe.in" target="_blank" rel="noopener">Visit joeluxe.in</a></div>
-      <div class="shot"><video muted loop playsinline preload="none" poster="work/joeluxe-desktop-hero.jpg" data-src="work/joeluxe-desktop.mp4" aria-label="Joe Luxe website recording"></video></div></article>
+      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/joeluxe-desktop-hero.jpg" data-src="work/joeluxe-desktop.mp4" aria-label="Joe Luxe website recording"></video></div></article>
   </section>
   <section class="ch pj" data-form="screen" data-track=".shot">
     <article class="proj"><div class="meta"><span class="mono tag">// [ <b>Shopify store</b> ]</span><h3>FT Guys</h3>
         <ul class="feats mono"><li>Hero video</li><li>Announcement ticker</li><li>Hover reveals</li><li>18 features built</li></ul>
         <a class="key mono" href="https://ftguys.in" target="_blank" rel="noopener">Visit ftguys.in</a></div>
-      <div class="shot"><video muted loop playsinline preload="none" poster="work/ftguys-desktop-hero.jpg" data-src="work/ftguys-desktop.mp4" aria-label="FT Guys website recording"></video></div></article>
+      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/ftguys-desktop-hero.jpg" data-src="work/ftguys-desktop.mp4" aria-label="FT Guys website recording"></video></div></article>
   </section>
   <section class="ch pj" data-form="screen" data-track=".shot">
     <article class="proj"><div class="meta"><span class="mono tag">// [ <b>Shopify store</b> ]</span><h3>Arackal Jewellery</h3>
         <ul class="feats mono"><li>Slide-out menu</li><li>Country selector</li><li>Predictive search</li><li>29 features built</li></ul>
         <a class="key mono" href="https://arackaljewellery.com" target="_blank" rel="noopener">Visit arackaljewellery.com</a></div>
-      <div class="shot"><video muted loop playsinline preload="none" poster="work/arackal-desktop-hero.jpg" data-src="work/arackal-desktop.mp4" aria-label="Arackal Jewellery website recording"></video></div></article>
+      <div class="shot"><video muted loop playsinline preload="none" data-poster="work/arackal-desktop-hero.jpg" data-src="work/arackal-desktop.mp4" aria-label="Arackal Jewellery website recording"></video></div></article>
   </section>
   <section class="ch panel apps" data-form="dust">
     <span class="mono tag">[ // <b>Products we built and run</b> ]</span>
@@ -265,6 +315,17 @@ const near = new IntersectionObserver(es => es.forEach(e => { const v = e.target
 const live = new IntersectionObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); e.target.classList.toggle('on', e.isIntersecting);
   if (e.isIntersecting && !still) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .5 });
 document.querySelectorAll('.pj').forEach(c => { near.observe(c); live.observe(c); });
+/* film wall: stills arrive one screen early; a clip downloads and plays only when it is on screen and scrolling has settled, and all pause during a scroll */
+const stills = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; stills.unobserve(e.target); } }), { rootMargin: '100% 0px' });
+document.querySelectorAll('video[data-poster]').forEach(v => stills.observe(v));
+const tall = new Set(), reading = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tall.add(e.target) : tall.delete(e.target)); document.documentElement.classList.toggle('reading', tall.size > 0); }, { rootMargin: '-12% 0px -70% 0px' });
+document.querySelectorAll('#animation, .wall, .price').forEach(c => reading.observe(c));
+const onWall = new Set(); let settle = 0, rolling = false;
+const playWall = () => { rolling = false; if (still) return; onWall.forEach(v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); };
+const wait = () => { clearTimeout(settle); settle = setTimeout(playWall, 220); };
+const reel = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) onWall.add(e.target); else { onWall.delete(e.target); e.target.pause(); } }); wait(); }, { threshold: .35 });
+document.querySelectorAll('.film video').forEach(v => reel.observe(v));
+addEventListener('scroll', () => { if (!onWall.size && !rolling) return; if (!rolling) { rolling = true; onWall.forEach(v => v.pause()); } wait(); }, { passive: true });
 
 /* ------------------------------------------------------------------
    The dust. One cloud of points. Each chapter names a form; between chapters
