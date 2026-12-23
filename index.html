@@ -82,7 +82,7 @@
   .center .just { text-align:center; }
   .name { padding-bottom:6vh; } .namebox { position:absolute; left:0; right:0; top:74%; padding:0 var(--pad); display:flex; flex-direction:column; align-items:center; }   /* placed by script right under the dust word, so the full name reads as one */
   .name p { opacity:0; filter:blur(7px); transition:opacity 2.4s ease .7s, filter 2.6s ease .7s, letter-spacing 3s cubic-bezier(.2,.7,.2,1) .4s; } .woke .name p { opacity:1; filter:none; }   /* the rest of the name gathers at the same moment as the logo and the word: spread out and soft, then drawn together and sharp */
-  .name .co { letter-spacing:1.5em; margin-right:-1.5em; } .woke .name .co { letter-spacing:.52em; margin-right:-.52em; } .co { font-size:clamp(12px, 1.7vw, 26px); letter-spacing:.52em; margin:0 -.52em 16px 0; color:var(--bone); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }   /* the name is drawn in dust; this copy is for screen readers and search engines */ .co { font-size:clamp(12px, 1.7vw, 26px); letter-spacing:.52em; margin:0 -.52em 16px 0; color:var(--bone); }
 
   .panel { background:rgba(0,0,0,.72); }                    /* sections whose content must stay readable over the dust */
   .nums { justify-content:center; gap:clamp(40px, 8vh, 90px); padding-top:max(26vh, 210px); }
@@ -124,7 +124,7 @@
     .nums, .apps, .whead { justify-content:flex-start; padding-top:116px; } .whead { min-height:46vh; justify-content:flex-end; }
     .pj { padding-top:100px; padding-bottom:15vh; } .proj h3 { margin-bottom:14px; } .feats { margin-bottom:14px; }
     .end { justify-content:flex-end; padding-bottom:9vh; gap:22px; } .legal { margin-top:3vh; }
-    .name .co { letter-spacing:.9em; margin-right:-.9em; } .woke .name .co { letter-spacing:.34em; margin-right:-.34em; } .just { font-size:11.5px; }
+    .just { font-size:11.5px; }
   }
 </style>
 </head>
@@ -146,7 +146,7 @@
 
 <main id="top">
   <section class="ch center name" data-form="lockup" data-ym=".05">
-    <div class="namebox" id="namebox"><p class="mono co">Innovations Private Limited</p>
+    <div class="namebox" id="namebox"><p class="co sr">Nexopt Innovations Private Limited</p>
     <p class="just">Websites, apps, custom software and automation.</p></div>
   </section>
 
@@ -352,11 +352,12 @@ if (renderer) {
     const d = x.getImageData(0, 0, w, h).data, px = []; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 120) px.push(i);
     const u = 2 / h; FORMS.logo = P(() => { const i = px[(rnd() * px.length) | 0], X = i % w, Y = (i / w) | 0, o = i * 4, g = 1.9; return [(X + rnd() - w / 2) * u, (h / 2 - Y - rnd()) * u, (rnd() - .5) * .05, 1, d[o] / 255 * g, d[o + 1] / 255 * g, d[o + 2] / 255 * g]; });
     /* the company name in dust: the mark with NEXOPT set large beneath it, as in the logo lockup */
-    { const cw = 760, chh = 520, k = document.createElement('canvas'); k.width = cw; k.height = chh; const g = k.getContext('2d', { willReadFrequently: true }), lw = 300, lh = lw * art.naturalHeight / art.naturalWidth;
+    { const cw = 760, chh = 584, k = document.createElement('canvas'); k.width = cw; k.height = chh; const g = k.getContext('2d', { willReadFrequently: true }), lw = 300, lh = lw * art.naturalHeight / art.naturalWidth;
       g.drawImage(art, (cw - lw) / 2, 0, lw, lh); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 150px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '16px';
       g.fillText('NEXOPT', cw / 2 + 8, lh + 190);
-      const dd = g.getImageData(0, 0, cw, chh).data, pp = []; for (let j = 0; j < cw * chh; j++) if (dd[j * 4 + 3] > 120) pp.push(j);
-      const uu = 2.55 / chh, top = lh + 60; FORMS.lockup = P(() => { const j = pp[(rnd() * pp.length) | 0], X = j % cw, Y = (j / cw) | 0, o = j * 4, gg = Y > top ? 1.25 : 1.9;
+      g.font = '600 27px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '11.5px'; g.fillText('INNOVATIONS PRIVATE LIMITED', cw / 2 + 6, lh + 264);      // the rest of the name, in dust with the logo and the word
+      const dd = g.getImageData(0, 0, cw, chh).data, pp = [], small = lh + 218; for (let j = 0; j < cw * chh; j++) if (dd[j * 4 + 3] > 120) { pp.push(j); if (j / cw > small) pp.push(j, j, j, j); }   // the small line gets extra grains so it stays readable
+      const uu = 2.55 / 520, top = lh + 60; FORMS.lockup = P(() => { const j = pp[(rnd() * pp.length) | 0], X = j % cw, Y = (j / cw) | 0, o = j * 4, gg = Y > small ? 1.7 : Y > top ? 1.25 : 1.9;
         return [(X + rnd() - cw / 2) * uu, (chh / 2 - Y - rnd()) * uu, (rnd() - .5) * .04, 1, dd[o] / 255 * gg, dd[o + 1] / 255 * gg, dd[o + 2] / 255 * gg]; }); }
     seg = -1; ready = true; if (woke) t0 = performance.now(); }; art.src = 'logo-mark.png';
 
@@ -366,8 +367,8 @@ if (renderer) {
   let W = 1, H = 1, wide = true, centers = [], seg = -1, vw = 1, vh = 1;
   function layout() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wide = W / H > 1.05 && W > 820;
     vh = 2 * cam.position.z * Math.tan(35 * Math.PI / 360); vw = vh * cam.aspect; mat.uniforms.uSize.value = H * dpr * [.0052, .0052, .0044, .0038][Q];
-    { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the word NEXOPT ends 0.80 units below the lockup's centre
-      namebox.style.top = Math.round(H / 2 - (y0 - .8 * s0) * (H / vh) + Math.max(14, H * .028)) + 'px'; }
+    { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the dust name ends about 1.06 units below the lockup's centre
+      namebox.style.top = Math.round(H / 2 - (y0 - 1.06 * s0) * (H / vh) + Math.max(12, H * .022)) + 'px'; }
     centers = chapters.map(c => c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2); }
   addEventListener('resize', layout); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout();
   const ptr = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
