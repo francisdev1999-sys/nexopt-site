@@ -30,12 +30,12 @@
     --pad:clamp(18px, 3.2vw, 52px);
   }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { background:var(--void); }
+  html { background:var(--void); overflow-x:clip; -webkit-text-size-adjust:100%; }
   body { background:var(--void); color:var(--bone); font-family:var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
   a { color:inherit; }
   a:focus-visible, button:focus-visible { outline:1px solid var(--bone); outline-offset:4px; }
 
-  #dust { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+  #dust { position:fixed; left:0; top:0; width:100%; height:100vh; height:100lvh; z-index:0; pointer-events:none; }
   .guides { position:fixed; inset:0; z-index:0; pointer-events:none; }
   .guides i { position:absolute; top:0; bottom:0; width:1px; background:repeating-linear-gradient(var(--line) 0 26px, transparent 26px 52px); opacity:.55; }
   .guides i:first-child { left:27.5%; } .guides i:last-child { left:72.5%; }
@@ -64,7 +64,7 @@
   main { position:relative; z-index:1; }
   .ch { position:relative; min-height:100vh; min-height:100svh; padding:var(--pad); display:flex; flex-direction:column; justify-content:flex-end; }
   .ch.tall { min-height:150vh; }
-  h1, h2, h3 { font-weight:400; letter-spacing:-.04em; line-height:.98; }
+  h1, h2, h3 { text-wrap:balance; font-weight:400; letter-spacing:-.04em; line-height:.98; }
   h1 { font-size:clamp(36px, 4.9vw, 82px); max-width:13ch; margin-bottom:clamp(40px, 9vh, 110px); }
   h2 { font-size:clamp(32px, 4vw, 68px); max-width:16ch; }
   .tag { color:var(--dim); margin-bottom:22px; display:block; }
@@ -107,18 +107,18 @@
   .snd::before { content:"Sound on"; font-size:11px; letter-spacing:.09em; padding:9px 12px; background:rgba(0,0,0,.78); } .snd[aria-pressed=true]::before { content:"Sound off"; background:var(--bone); color:#000; }
   .pj:not(.on) .snd { visibility:hidden; } .film.tall { grid-column:span 3; }
   .film video { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:var(--panel); } .film.tall video { aspect-ratio:9/16; }
-  .film .t { display:block; margin-top:13px; font-size:clamp(16px, 1.25vw, 20px); line-height:1.35; } .film .v { display:block; margin-top:7px; color:var(--dim); }
+  .film .t { overflow-wrap:anywhere; display:block; margin-top:13px; font-size:clamp(16px, 1.25vw, 20px); line-height:1.35; } .film .v { display:block; margin-top:7px; color:var(--dim); }
   .film a:hover .t { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
   .price { justify-content:center; gap:clamp(34px, 6vh, 64px); padding-top:max(20vh, 150px); padding-bottom:12vh; }
   .yt-ml { margin-top:26px; font-size:clamp(20px, 2vw, 32px); line-height:1.4; max-width:34ch; } .yt-en { margin-top:10px; color:#cfcfcc; font-size:clamp(16px, 1.2vw, 19px); }
-  .offers { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+  .offers { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); border-top:1px solid var(--line); }
   .offer { padding:30px 24px 34px 0; border-bottom:1px solid var(--line); } .offer + .offer { padding-left:clamp(20px, 3vw, 48px); border-left:1px solid var(--line); }
-  .offer .amt { font-size:clamp(64px, 11vw, 190px); letter-spacing:-.035em; line-height:.95; margin:14px 0 18px; }
+  .offer .amt { font-size:clamp(38px, min(11vw, 26vh), 190px); white-space:nowrap; letter-spacing:-.035em; line-height:.95; margin:14px 0 18px; }
   .offer p { color:#cfcfcc; font-size:clamp(16px, 1.2vw, 19px); line-height:1.5; max-width:34ch; }
   .custom { display:flex; flex-wrap:wrap; gap:26px clamp(30px, 6vw, 100px); align-items:center; justify-content:space-between; padding-bottom:clamp(30px, 5vh, 52px); border-bottom:1px solid var(--line); }
   .custom h3 { font-size:clamp(25px, 2.5vw, 42px); line-height:1.06; } .custom p { margin-top:12px; max-width:56ch; color:#cfcfcc; font-size:clamp(16px, 1.2vw, 19px); line-height:1.5; }
-  .people { list-style:none; border-top:1px solid var(--line); width:min(100%, 620px); } .people li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 24px; padding:15px 0; border-bottom:1px solid var(--line); }
-  .people span { color:#a8a8a8; } .people a { font-size:clamp(20px, 1.9vw, 30px); letter-spacing:-.02em; text-decoration:none; overflow-wrap:anywhere; } .people a:hover { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  .people { list-style:none; border-top:1px solid var(--line); width:min(100%, 620px); max-width:100%; } .people li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 24px; padding:15px 0; border-bottom:1px solid var(--line); }
+  .people span { color:#a8a8a8; } .people a { font-size:clamp(19px, 1.9vw, 30px); letter-spacing:-.02em; text-decoration:none; overflow-wrap:anywhere; } .people a:hover { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
   .incl { display:flex; flex-wrap:wrap; gap:30px clamp(30px, 6vw, 100px); align-items:center; justify-content:space-between; } .incl .just { max-width:52ch; text-align:left; }
 
   .whead { min-height:70vh; min-height:70svh; }
@@ -135,8 +135,9 @@
   .rows li { display:grid; grid-template-columns:10em minmax(0, 5fr) minmax(0, 5fr); gap:22px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--line); }
   .rows .nm { font-size:clamp(26px, 3.2vw, 54px); letter-spacing:-.04em; line-height:1; } .rows .nm a { text-decoration:none; } .rows .nm a:hover { opacity:.7; }
   .rows .ds { color:var(--dim); line-height:1.6; }
-  .end { justify-content:center; align-items:flex-start; gap:34px; }
-  .end h2 { font-size:clamp(44px, 7.4vw, 132px); max-width:none; }
+  .end { justify-content:center; align-items:flex-start; gap:34px; padding-top:max(15vh, 118px); }
+  .mark { position:absolute; right:7vw; top:50%; width:min(36vw, 74vh); aspect-ratio:756/579; transform:translateY(-50%); }
+  .end h2 { font-size:clamp(38px, min(6.6vw, 13vh), 132px); max-width:none; }
   .legal { color:var(--dim); margin-top:8vh; }
 
   @media (max-width:820px) {
@@ -148,10 +149,18 @@
     .top { padding-bottom:34px; align-items:center; } .nav { margin-left:auto; }
     .nums, .apps, .whead { justify-content:flex-start; padding-top:116px; } .whead { min-height:46vh; justify-content:flex-end; }
     .pj { padding-top:100px; padding-bottom:15vh; } .proj h3 { margin-bottom:14px; } .feats { margin-bottom:14px; }
-    .end { justify-content:flex-end; padding-bottom:9vh; gap:22px; } .legal { margin-top:3vh; }
+    .end { justify-content:center; padding-top:104px; padding-bottom:7vh; gap:20px; }
+    .mark { position:static; transform:none; width:min(46vw, 34vh); order:-1; }
+    .people li { padding:4px 0; align-items:center; } .people a { padding:11px 0; } .film a { padding-bottom:8px; } .legal { margin-top:3vh; }
     .just { font-size:11.5px; }
     #animation .shot { margin-top:22px; }
     .film { grid-column:span 12; } .film.tall { grid-column:span 6; } .wall, .price { padding-top:116px; }
+  }
+  @media (max-width:820px) and (min-aspect-ratio:5/4) {   /* phones held sideways */
+    .svc .col { max-width:48vw; } .svc, .stick.svc { justify-content:center; padding-bottom:var(--pad); padding-top:70px; } h1 { max-width:11ch; margin-bottom:24px; }
+    .proj { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); align-items:center; } #animation .shot { margin-top:0; }
+    .films .film.tall { grid-column:span 3; } .films .film { grid-column:span 6; } .film .t { font-size:15px; }
+    .mark { position:absolute; order:0; right:6vw; top:104px; transform:none; width:26vw; }
   }
 </style>
 </head>
@@ -190,7 +199,7 @@
       <div class="shot"><video muted loop playsinline preload="none" data-poster="work/films/kerala-3026.jpg" data-src="work/films/kerala-3026.mp4" aria-label="Clip from our animated film about Kerala in the year 3026"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div></article>
   </section>
   <section class="ch panel wall" data-form="dust">
-    <div><span class="mono tag">[ // <b>Why Verse Malayalam</b>, our own channel ]</span><h2>Watched over 13.8 lakh times.</h2></div>
+    <div><span class="mono tag">[ // <b>Why Verse Malayalam</b>, our channel ]</span><h2>Watched over 13.8 lakh times.</h2></div>
     <div class="films">
       <div class="film"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/first-christian.jpg" data-src="work/films/first-christian.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/watch?v=-0zppbR_A_Y" target="_blank" rel="noopener"><span class="t" lang="ml">കേരളത്തിലെ ആദ്യത്തെ ക്രിസ്ത്യാനി ആരായിരുന്നു?</span><span class="mono v">1.37 lakh views</span></a></div>
       <div class="film"><div class="clip"><video muted loop playsinline preload="none" data-poster="work/films/kerala-1826.jpg" data-src="work/films/kerala-1826.mp4" aria-hidden="true"></video><button class="snd mono" type="button" aria-pressed="false">Play with sound</button></div><a href="https://www.youtube.com/watch?v=zfBTbE3xC28" target="_blank" rel="noopener"><span class="t" lang="ml">1826-ലെ കേരളം: 200 വർഷം മുമ്പത്തെ ഒരു ദിവസം</span><span class="mono v">1.25 lakh views</span></a></div>
@@ -292,7 +301,7 @@
     </ol>
   </section>
 
-  <section class="ch end" id="contact" data-form="logo" data-x="1.45" data-s=".9" data-sm=".62">
+  <section class="ch end" id="contact" data-form="logo" data-track=".mark"><div class="mark" aria-hidden="true"></div>
     <span class="mono tag">[ // <b>Contact</b> ]</span>
     <h2>Tell us what<br>you need built.</h2>
     <ul class="people">
@@ -337,7 +346,7 @@ document.querySelectorAll('.pj').forEach(c => { near.observe(c); live.observe(c)
 const stills = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; stills.unobserve(e.target); } }), { rootMargin: '100% 0px' });
 document.querySelectorAll('video[data-poster]').forEach(v => stills.observe(v));
 const tall = new Set(), reading = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tall.add(e.target) : tall.delete(e.target)); document.documentElement.classList.toggle('reading', tall.size > 0); }, { rootMargin: '-12% 0px -70% 0px' });
-document.querySelectorAll('#animation, .wall, .price, #contact').forEach(c => reading.observe(c));
+document.querySelectorAll('h1, #animation, .wall, .price, .nums, .whead, .apps, #contact').forEach(c => reading.observe(c));
 let loud = null; const onWall = new Set(); let settle = 0, rolling = false;
 const playWall = () => { rolling = false; if (still) return; onWall.forEach(v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); };
 const wait = () => { clearTimeout(settle); settle = setTimeout(playWall, 220); };
@@ -450,12 +459,14 @@ if (renderer) {
   const chapters = [...document.querySelectorAll('.ch')], readout = document.getElementById('readout');
   const names = chapters.map(c => c.dataset.form), sets = chapters.map(c => ({ ...SET[c.dataset.form], ...(c.dataset.x ? { x: +c.dataset.x } : {}), ...(c.dataset.s ? { s: +c.dataset.s } : {}), ...(c.dataset.sm ? { sm: +c.dataset.sm } : {}), ...(c.dataset.ym ? { ym: +c.dataset.ym } : {}) }));
   let W = 1, H = 1, wide = true, centers = [], seg = -1, vw = 1, vh = 1;
-  function layout() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wide = W / H > 1.05 && W > 820;
+  function layout() { W = document.documentElement.clientWidth; H = canvas.clientHeight || innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wide = W / H > 1.05 && W > 820;
     vh = 2 * cam.position.z * Math.tan(35 * Math.PI / 360); vw = vh * cam.aspect; mat.uniforms.uSize.value = H * dpr * [.0052, .0052, .0044, .0038][Q];
-    { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the dust name ends about 1.06 units below the lockup's centre
+    if (!wide && W / H > 1.25) namebox.style.top = Math.round(H / 2 + 1.06 * Math.min(sets[0].s, vh / 3.5) * (H / vh) + 8) + 'px'; else { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the dust name ends about 1.06 units below the lockup's centre
       namebox.style.top = Math.round(H / 2 - (y0 - 1.06 * s0) * (H / vh) + Math.max(12, H * .022)) + 'px'; }
-    centers = chapters.map(c => c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2); }
-  addEventListener('resize', layout); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout();
+    centers = chapters.map(mid); }
+  const mid = c => c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2;
+  if ('ResizeObserver' in window) new ResizeObserver(() => { centers = chapters.map(mid); }).observe(document.querySelector('main'));      // late fonts or images move the chapters
+  addEventListener('resize', () => { if (document.documentElement.clientWidth !== W || (canvas.clientHeight || innerHeight) !== H) layout(); else centers = chapters.map(mid); }); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout();
   const ptr = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
   addEventListener('pointermove', e => { ptr.nx = e.clientX / W - .5; ptr.ny = e.clientY / H - .5; ptr.x = ptr.nx * vw; ptr.y = -ptr.ny * vh; }, { passive: true });
   const put = (name, arr) => { const a = geo.attributes[name]; a.array.set(arr); a.needsUpdate = true; };
@@ -483,8 +494,8 @@ if (renderer) {
     if (!opening) mixS += (m - mixS) * (still ? 1 : .14); mat.uniforms.uMix.value = mixS; mat.uniforms.uTime.value = t;
     const e = opening ? m * m * (3 - 2 * m) : mixS * mixS * (3 - 2 * mixS), sa = {};
     const fit = wide ? Math.min(1, vh / 3.4) : Math.min(1, vw / 3.1);
-    const place = k => { const el = track[k]; if (el) { const r = el.getBoundingClientRect(); return { x: ((r.left + r.width / 2) / W - .5) * vw, y: -((r.top + r.height / 2) / H - .5) * vh, s: r.width / W * vw / 2.6, turn: 0 }; }
-      const st = sets[k]; return { x: wide ? st.x * Math.min(1, vw / 6.4) : 0, y: wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym), s: wide ? st.s * fit : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), turn: st.turn }; };   // phones: each form is sized to the screen width
+    const side = !wide && W / H > 1.25; const place = k => { const el = track[k]; if (el) { const r = el.getBoundingClientRect(); return { x: ((r.left + r.width / 2) / W - .5) * vw, y: -((r.top + r.height / 2) / H - .5) * vh, s: r.width / W * vw / 2.6, turn: 0 }; }
+      const st = sets[k]; if (side) return { x: st.x ? vw * .24 : 0, y: st.x ? -vh * .04 : 0, s: Math.min(st.s, vh / 3.5), turn: st.turn }; return { x: wide ? st.x * Math.min(1, vw / 6.4) : 0, y: wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym), s: wide ? st.s * fit : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), turn: st.turn }; };   // phones: each form is sized to the screen width
     const pa = place(i), pb = place(i + 1); sa.x = pa.x; group.position.set(pa.x + (pb.x - pa.x) * e, pa.y + (pb.y - pa.y) * e, 0); group.scale.setScalar(pa.s + (pb.s - pa.s) * e);
     ptr.sx += (ptr.nx - ptr.sx) * .05; ptr.sy += (ptr.ny - ptr.sy) * .05; const turn = pa.turn + (pb.turn - pa.turn) * e;
     pts.rotation.y = Math.sin(t * .22) * turn + ptr.sx * turn * 1.4; pts.rotation.x = Math.cos(t * .17) * turn * .25 + ptr.sy * turn * .7;
