@@ -1,0 +1,110 @@
+[
+ {
+  "file": "ftguys-01-hero-video.mp4",
+  "title": "Hero video",
+  "caption": "The homepage opens on a full-screen video as the tee colours shift behind the hero.",
+  "seconds": 9.7
+ },
+ {
+  "file": "ftguys-02-announcement-ticker.mp4",
+  "title": "Announcement ticker",
+  "caption": "A strip of offers scrolls across the top of every page, with a pause button.",
+  "seconds": 12.0
+ },
+ {
+  "file": "../ftguys-hover.mp4",
+  "title": "Hover reveals",
+  "caption": "Hover any tee and it plays its own animated reveal.",
+  "seconds": 19.2
+ },
+ {
+  "file": "ftguys-03-worlds-hover.mp4",
+  "title": "Five worlds",
+  "caption": "Hovering JUSTICE, VIBES, REBEL, CREATE or PLAY lights up that world.",
+  "seconds": 10.4
+ },
+ {
+  "file": "ftguys-04-colour-showcase.mp4",
+  "title": "Colour showcase",
+  "caption": "The 12-colour section cycles a tee through its shades; the dots switch the colour.",
+  "seconds": 12.0
+ },
+ {
+  "file": "ftguys-05-spotlight-reveals.mp4",
+  "title": "Spotlight reveals",
+  "caption": "Hover a featured tee and its illustrated animated reveal plays in the card.",
+  "seconds": 11.7
+ },
+ {
+  "file": "ftguys-06-drag-to-spin.mp4",
+  "title": "Drag to spin carousel",
+  "caption": "Drag the panel carousel sideways to spin through tees in different colours.",
+  "seconds": 7.4
+ },
+ {
+  "file": "ftguys-07-swipe-colours-mobile.mp4",
+  "title": "Swipe for colours (mobile)",
+  "caption": "On a phone, swipe a tee card sideways to flip through its colours.",
+  "seconds": 12.0
+ },
+ {
+  "file": "ftguys-08-worlds-menu.mp4",
+  "title": "Worlds menu",
+  "caption": "Hovering WORLDS in the top nav lists the five worlds.",
+  "seconds": 7.5
+ },
+ {
+  "file": "ftguys-09-live-search.mp4",
+  "title": "Live search",
+  "caption": "Open search, type, and matching tees appear with their photos.",
+  "seconds": 8.3
+ },
+ {
+  "file": "ftguys-10-chapter-filter.mp4",
+  "title": "Chapter filter",
+  "caption": "Filter the collection by world with the ALL, JUSTICE, VIBES, REBEL, CREATE, PLAY tabs.",
+  "seconds": 12.0
+ },
+ {
+  "file": "ftguys-11-product-colours.mp4",
+  "title": "Colour picker",
+  "caption": "On a product page, picking a colour swaps the tee photo to that colour.",
+  "seconds": 11.1
+ },
+ {
+  "file": "ftguys-12-fit-toggle.mp4",
+  "title": "Regular or oversized",
+  "caption": "The fit toggle on a product page switches to the Oversized version of the tee.",
+  "seconds": 7.7
+ },
+ {
+  "file": "ftguys-13-image-zoom.mp4",
+  "title": "Image zoom",
+  "caption": "Click the product photo to open a full-size view and move around it.",
+  "seconds": 8.7
+ },
+ {
+  "file": "ftguys-14-colour-reference.mp4",
+  "title": "Colour reference",
+  "caption": "The colour reference button opens a chart of all 12 shades.",
+  "seconds": 9.4
+ },
+ {
+  "file": "ftguys-15-size-chart.mp4",
+  "title": "Size chart",
+  "caption": "The size chart button opens a table of chest, length and sleeve measurements.",
+  "seconds": 9.8
+ },
+ {
+  "file": "ftguys-16-cart-drawer.mp4",
+  "title": "Cart drawer",
+  "caption": "Add a tee to the cart, then open the cart drawer from the header.",
+  "seconds": 11.3
+ },
+ {
+  "file": "ftguys-17-our-story.mp4",
+  "title": "Our story page",
+  "caption": "Scrolling the Our Story page reveals its numbered comic-style panels one by one.",
+  "seconds": 12.0
+ }
+]

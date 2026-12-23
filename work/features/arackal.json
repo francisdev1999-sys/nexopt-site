@@ -1,0 +1,176 @@
+[
+ {
+  "file": "arackal-01-hero-video-announcement.mp4",
+  "title": "Hero video and announcement bar",
+  "caption": "Hero video cycles through model close-ups while the announcement bar rotates notices.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-02-menu-drawer.mp4",
+  "title": "Slide-out menu",
+  "caption": "The hamburger opens a side menu; Necklaces expands into a submenu with a back link.",
+  "seconds": 9.5
+ },
+ {
+  "file": "arackal-03-country-selector.mp4",
+  "title": "Country selector",
+  "caption": "The country picker filters as you type; choosing United States updates the header label.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-04-predictive-search.mp4",
+  "title": "Predictive search",
+  "caption": "Typing in search shows live suggestions and matching products with thumbnails.",
+  "seconds": 9.3
+ },
+ {
+  "file": "arackal-05-purchase-toast.mp4",
+  "title": "Purchase notification",
+  "caption": "A small card at bottom-left shows a buyer's town, the item, price and a Verified tick.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-06-category-marquee.mp4",
+  "title": "Category circles",
+  "caption": "Round category icons scroll sideways in a continuous loop below the hero.",
+  "seconds": 8.7
+ },
+ {
+  "file": "arackal-07-new-arrivals-hover.mp4",
+  "title": "New arrivals cards",
+  "caption": "New Arrivals product cards lift with a soft shadow as the cursor passes over them.",
+  "seconds": 12.4
+ },
+ {
+  "file": "arackal-08-flat-15-offer.mp4",
+  "title": "Flat 15% offer grid",
+  "caption": "The Flat 15% Off grid highlights each product card on hover.",
+  "seconds": 12.1
+ },
+ {
+  "file": "arackal-09-most-loved-carousel.mp4",
+  "title": "Most Loved carousel",
+  "caption": "A strip of best sellers slides sideways with ratings and badges on each card.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-10-collections-mosaic.mp4",
+  "title": "Collections mosaic",
+  "caption": "Collection tiles with piece counts; the hovered tile highlights its label.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-11-shop-by-budget.mp4",
+  "title": "Shop by budget",
+  "caption": "Budget tiles for Under 499 and Under 999 rupees, each with a piece count.",
+  "seconds": 6.8
+ },
+ {
+  "file": "arackal-12-bridal-editorial-video.mp4",
+  "title": "Bridal editorial and video banner",
+  "caption": "Bridal editorial block, then a full-width banner whose background video changes.",
+  "seconds": 12.4
+ },
+ {
+  "file": "arackal-13-heritage-stats.mp4",
+  "title": "Heritage and stats",
+  "caption": "Angamaly shop photo with the 1000+ designs, 166k customers and 7+ years stats.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-14-traditional-necklaces.mp4",
+  "title": "Traditional necklaces grid",
+  "caption": "Traditional Necklaces product cards highlight on hover.",
+  "seconds": 9.8
+ },
+ {
+  "file": "arackal-15-testimonials-carousel.mp4",
+  "title": "Testimonials carousel",
+  "caption": "Customer reviews step sideways when the carousel arrow is clicked.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-16-instagram-grid.mp4",
+  "title": "Instagram grid",
+  "caption": "A six-tile Instagram strip; hovering a tile shows an overlay.",
+  "seconds": 9.8
+ },
+ {
+  "file": "arackal-17-footer-cta.mp4",
+  "title": "Closing call to action",
+  "caption": "Closing section with Shop All Collections and Visit Our Store buttons.",
+  "seconds": 6.7
+ },
+ {
+  "file": "arackal-18-scroll-reveals.mp4",
+  "title": "Scroll reveals",
+  "caption": "Sections and product cards fade up into place as the page scrolls.",
+  "seconds": 12.4
+ },
+ {
+  "file": "arackal-19-collection-filter.mp4",
+  "title": "Collection filter",
+  "caption": "Availability filter: choosing In stock updates the grid to 200 of 338 products.",
+  "seconds": 10.9
+ },
+ {
+  "file": "arackal-20-collection-sort.mp4",
+  "title": "Collection sort",
+  "caption": "The Sort by menu reorders the collection by price, low to high.",
+  "seconds": 8.5
+ },
+ {
+  "file": "arackal-21-product-zoom.mp4",
+  "title": "Product photo lightbox",
+  "caption": "Clicking a product photo opens a full-size view that scrolls for detail; X closes it.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-22-product-variants.mp4",
+  "title": "Product variants",
+  "caption": "Finish swatches switch the main photo and mark an unavailable option as sold out.",
+  "seconds": 10.9
+ },
+ {
+  "file": "arackal-23-add-to-cart-drawer.mp4",
+  "title": "Add to cart drawer",
+  "caption": "Add to cart opens a cart drawer and quantity changes update the total.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-24-delivery-returns.mp4",
+  "title": "Delivery and returns info",
+  "caption": "Product page shows courier options, return steps and estimated delivery dates.",
+  "seconds": 11.4
+ },
+ {
+  "file": "arackal-25-pincode-estimator.mp4",
+  "title": "Pincode delivery checker",
+  "caption": "Entering a pincode returns an estimated delivery time via India Post.",
+  "seconds": 10.4
+ },
+ {
+  "file": "arackal-26-complete-the-look.mp4",
+  "title": "Complete the look",
+  "caption": "Three matching pieces with ratings; cards lift on hover.",
+  "seconds": 11.8
+ },
+ {
+  "file": "arackal-27-product-reviews.mp4",
+  "title": "Product reviews",
+  "caption": "Customer Reviews widget with rating breakdown and verified review list.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-28-help-faq-widget.mp4",
+  "title": "Help and FAQ widget",
+  "caption": "A floating help button opens a FAQ panel; tapping a question expands its answer.",
+  "seconds": 12.5
+ },
+ {
+  "file": "arackal-29-mobile-layout.mp4",
+  "title": "Mobile layout",
+  "caption": "Phone-width home page scroll, then the full-screen menu opens.",
+  "seconds": 12.5
+ }
+]
