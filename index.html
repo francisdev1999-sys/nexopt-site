@@ -84,7 +84,7 @@
   .name p { opacity:0; filter:blur(7px); transition:opacity 2.4s ease .7s, filter 2.6s ease .7s, letter-spacing 3s cubic-bezier(.2,.7,.2,1) .4s; } .woke .name p { opacity:1; filter:none; }   /* the rest of the name gathers at the same moment as the logo and the word: spread out and soft, then drawn together and sharp */
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }   /* the name is drawn in dust; this copy is for screen readers and search engines */ .co { font-size:clamp(12px, 1.7vw, 26px); letter-spacing:.52em; margin:0 -.52em 16px 0; color:var(--bone); }
 
-  .panel { background:rgba(0,0,0,.72); }                    /* sections whose content must stay readable over the dust */
+  .panel { background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.76) 170px, rgba(0,0,0,.76) calc(100% - 170px), rgba(0,0,0,0)); }                    /* sections whose content must stay readable over the dust */
   .nums { justify-content:center; gap:clamp(40px, 8vh, 90px); padding-top:max(26vh, 210px); }
   .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-left:auto; width:min(100%, 880px); border-top:1px solid var(--line); }
   .stat { padding:26px 22px 26px 0; border-bottom:1px solid var(--line); }
@@ -119,6 +119,7 @@
   .custom h3 { font-size:clamp(25px, 2.5vw, 42px); line-height:1.06; } .custom p { margin-top:12px; max-width:56ch; color:#cfcfcc; font-size:clamp(16px, 1.2vw, 19px); line-height:1.5; }
   .people { list-style:none; border-top:1px solid var(--line); width:min(100%, 620px); max-width:100%; } .people li { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 24px; padding:15px 0; border-bottom:1px solid var(--line); }
   .people span { color:#a8a8a8; } .people a { font-size:clamp(19px, 1.9vw, 30px); letter-spacing:-.02em; text-decoration:none; overflow-wrap:anywhere; } .people a:hover { text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  @media (pointer:coarse) { .people li { padding:4px 0; align-items:center; } .people a { padding:11px 0; } }
   .incl { display:flex; flex-wrap:wrap; gap:30px clamp(30px, 6vw, 100px); align-items:center; justify-content:space-between; } .incl .just { max-width:52ch; text-align:left; }
 
   .whead { min-height:70vh; min-height:70svh; }
@@ -447,9 +448,9 @@ if (renderer) {
     const u = 2 / h; FORMS.logo = P(() => { const i = px[(rnd() * px.length) | 0], X = i % w, Y = (i / w) | 0, o = i * 4, g = 1.9; return [(X + rnd() - w / 2) * u, (h / 2 - Y - rnd()) * u, (rnd() - .5) * .05, 1, d[o] / 255 * g, d[o + 1] / 255 * g, d[o + 2] / 255 * g]; });
     /* the company name in dust: the mark with NEXOPT set large beneath it, as in the logo lockup */
     { const cw = 760, chh = 584, k = document.createElement('canvas'); k.width = cw; k.height = chh; const g = k.getContext('2d', { willReadFrequently: true }), lw = 300, lh = lw * art.naturalHeight / art.naturalWidth;
-      g.drawImage(art, (cw - lw) / 2, 0, lw, lh); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 150px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '16px';
-      g.fillText('NEXOPT', cw / 2 + 8, lh + 190);
-      g.font = '600 27px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '11.5px'; g.fillText('INNOVATIONS PRIVATE LIMITED', cw / 2 + 6, lh + 264);      // the rest of the name, in dust with the logo and the word
+      g.drawImage(art, (cw - lw) / 2, 0, lw, lh); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 150px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; const spaced = (s, x, y, gap) => { const ws = [...s].map(c => g.measureText(c).width), full = ws.reduce((a, b) => a + b, 0) + gap * (s.length - 1); let at = x - full / 2; g.textAlign = 'left'; [...s].forEach((c, i) => { g.fillText(c, at, y); at += ws[i] + gap; }); };
+      spaced('NEXOPT', cw / 2, lh + 190, 16);
+      g.font = '600 27px "Avenir Next", "Helvetica Neue", Arial, sans-serif'; spaced('INNOVATIONS PRIVATE LIMITED', cw / 2, lh + 264, 11.5);      // the rest of the name, in dust with the logo and the word
       const dd = g.getImageData(0, 0, cw, chh).data, pp = [], small = lh + 218; for (let j = 0; j < cw * chh; j++) if (dd[j * 4 + 3] > 120) { pp.push(j); if (j / cw > small) pp.push(j, j, j, j); }   // the small line gets extra grains so it stays readable
       const uu = 2.55 / 520, top = lh + 60; FORMS.lockup = P(() => { const j = pp[(rnd() * pp.length) | 0], X = j % cw, Y = (j / cw) | 0, o = j * 4, gg = Y > small ? 1.7 : Y > top ? 1.25 : 1.9;
         return [(X + rnd() - cw / 2) * uu, (chh / 2 - Y - rnd()) * uu, (rnd() - .5) * .04, 1, dd[o] / 255 * gg, dd[o + 1] / 255 * gg, dd[o + 2] / 255 * gg]; }); }
@@ -460,7 +461,7 @@ if (renderer) {
   const names = chapters.map(c => c.dataset.form), sets = chapters.map(c => ({ ...SET[c.dataset.form], ...(c.dataset.x ? { x: +c.dataset.x } : {}), ...(c.dataset.s ? { s: +c.dataset.s } : {}), ...(c.dataset.sm ? { sm: +c.dataset.sm } : {}), ...(c.dataset.ym ? { ym: +c.dataset.ym } : {}) }));
   let W = 1, H = 1, wide = true, centers = [], seg = -1, vw = 1, vh = 1;
   function layout() { W = document.documentElement.clientWidth; H = canvas.clientHeight || innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wide = W / H > 1.05 && W > 820;
-    vh = 2 * cam.position.z * Math.tan(35 * Math.PI / 360); vw = vh * cam.aspect; mat.uniforms.uSize.value = H * dpr * [.0052, .0052, .0044, .0038][Q];
+    vh = 2 * cam.position.z * Math.tan(35 * Math.PI / 360); vw = vh * cam.aspect; mat.uniforms.uSize.value = H * dpr * [.0052, .0052, .0044, .0038][Q] * (Math.min(W, H) >= 600 ? Math.max(1, Math.min(1.6, 1 + (H * dpr - 650) / 1500)) : 1);      // big sharp screens: larger grains, or the forms fade into the black
     if (!wide && W / H > 1.25) namebox.style.top = Math.round(H / 2 + 1.06 * Math.min(sets[0].s, vh / 3.5) * (H / vh) + 8) + 'px'; else { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the dust name ends about 1.06 units below the lockup's centre
       namebox.style.top = Math.round(H / 2 - (y0 - 1.06 * s0) * (H / vh) + Math.max(12, H * .022)) + 'px'; }
     centers = chapters.map(mid); }
