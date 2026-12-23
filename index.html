@@ -80,7 +80,9 @@
   .plats { margin-top:14px; display:flex; gap:14px; flex-wrap:wrap; color:var(--dim); } .plats b { font-weight:400; color:var(--bone); }
   .center { align-items:center; text-align:center; justify-content:flex-end; padding-bottom:13vh; }
   .center .just { text-align:center; }
-  .name { padding-bottom:6vh; } .name p { opacity:0; transition:opacity 1.4s ease 2.1s; } .woke .name p { opacity:1; }   /* the name line arrives with the logo */ .co { font-size:clamp(12px, 1.7vw, 26px); letter-spacing:.52em; margin:0 -.52em 16px 0; color:var(--bone); }
+  .name { padding-bottom:6vh; } .namebox { position:absolute; left:0; right:0; top:74%; padding:0 var(--pad); display:flex; flex-direction:column; align-items:center; }   /* placed by script right under the dust word, so the full name reads as one */
+  .name p { opacity:0; filter:blur(7px); transition:opacity 2.4s ease .7s, filter 2.6s ease .7s, letter-spacing 3s cubic-bezier(.2,.7,.2,1) .4s; } .woke .name p { opacity:1; filter:none; }   /* the rest of the name gathers at the same moment as the logo and the word: spread out and soft, then drawn together and sharp */
+  .name .co { letter-spacing:1.5em; margin-right:-1.5em; } .woke .name .co { letter-spacing:.52em; margin-right:-.52em; } .co { font-size:clamp(12px, 1.7vw, 26px); letter-spacing:.52em; margin:0 -.52em 16px 0; color:var(--bone); }
 
   .panel { background:rgba(0,0,0,.72); }                    /* sections whose content must stay readable over the dust */
   .nums { justify-content:center; gap:clamp(40px, 8vh, 90px); padding-top:max(26vh, 210px); }
@@ -122,7 +124,7 @@
     .nums, .apps, .whead { justify-content:flex-start; padding-top:116px; } .whead { min-height:46vh; justify-content:flex-end; }
     .pj { padding-top:100px; padding-bottom:15vh; } .proj h3 { margin-bottom:14px; } .feats { margin-bottom:14px; }
     .end { justify-content:flex-end; padding-bottom:9vh; gap:22px; } .legal { margin-top:3vh; }
-    .co { letter-spacing:.34em; margin-right:-.34em; } .just { font-size:11.5px; }
+    .name .co { letter-spacing:.9em; margin-right:-.9em; } .woke .name .co { letter-spacing:.34em; margin-right:-.34em; } .just { font-size:11.5px; }
   }
 </style>
 </head>
@@ -143,9 +145,9 @@
 <div class="wake mono" id="wake" aria-hidden="true">[ move or scroll ]</div>
 
 <main id="top">
-  <section class="ch center name" data-form="lockup">
-    <p class="mono co">Innovations Private Limited</p>
-    <p class="just">Websites, apps, custom software and automation.</p>
+  <section class="ch center name" data-form="lockup" data-ym=".05">
+    <div class="namebox" id="namebox"><p class="mono co">Innovations Private Limited</p>
+    <p class="just">Websites, apps, custom software and automation.</p></div>
   </section>
 
   <section class="ch" data-form="logo" data-x="1.02" data-s=".9">
@@ -247,7 +249,7 @@ const Q = (() => { const f = qs.get('q'); if (f !== null) return Math.max(0, Mat
   if ((conn && conn.saveData) || matchMedia('(prefers-reduced-motion:reduce)').matches) return 0;
   if (mem <= 2 || cores <= 2) return 1; if (phone) return mem >= 6 && cores >= 6 ? 2 : 1; return mem >= 8 && cores >= 8 ? 3 : 2; })();
 document.documentElement.classList.add('q' + Q);
-const still = Q === 0, N = [14000, 26000, 60000, 110000][Q];
+const still = Q === 0, N = [14000, 42000, 60000, 110000][Q];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -322,7 +324,7 @@ const SET = { disk: { x: .95, s: 1.02, turn: .22 }, logo: { x: 0, s: 1.12, turn:
 const canvas = document.getElementById('dust'); let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) {}
 if (renderer) {
-  let dpr = Math.min(devicePixelRatio, [1, 1.5, 2, 2][Q]); renderer.setPixelRatio(dpr); renderer.setClearColor(0x000000, 1);
+  let dpr = Math.min(devicePixelRatio, [1, 2, 2, 2][Q]); renderer.setPixelRatio(dpr); renderer.setClearColor(0x000000, 1);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 50); cam.position.z = 6.2;
   const geo = new THREE.BufferGeometry(), aRnd = new Float32Array(N); for (let i = 0; i < N; i++) aRnd[i] = rnd();
   const A = k => new THREE.BufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage);
@@ -358,16 +360,19 @@ if (renderer) {
         return [(X + rnd() - cw / 2) * uu, (chh / 2 - Y - rnd()) * uu, (rnd() - .5) * .04, 1, dd[o] / 255 * gg, dd[o + 1] / 255 * gg, dd[o + 2] / 255 * gg]; }); }
     seg = -1; ready = true; if (woke) t0 = performance.now(); }; art.src = 'logo-mark.png';
 
+  const namebox = document.getElementById('namebox');
   const chapters = [...document.querySelectorAll('.ch')], readout = document.getElementById('readout');
+  const names = chapters.map(c => c.dataset.form), sets = chapters.map(c => ({ ...SET[c.dataset.form], ...(c.dataset.x ? { x: +c.dataset.x } : {}), ...(c.dataset.s ? { s: +c.dataset.s } : {}), ...(c.dataset.sm ? { sm: +c.dataset.sm } : {}), ...(c.dataset.ym ? { ym: +c.dataset.ym } : {}) }));
   let W = 1, H = 1, wide = true, centers = [], seg = -1, vw = 1, vh = 1;
   function layout() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); wide = W / H > 1.05 && W > 820;
     vh = 2 * cam.position.z * Math.tan(35 * Math.PI / 360); vw = vh * cam.aspect; mat.uniforms.uSize.value = H * dpr * [.0052, .0052, .0044, .0038][Q];
+    { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the word NEXOPT ends 0.80 units below the lockup's centre
+      namebox.style.top = Math.round(H / 2 - (y0 - .8 * s0) * (H / vh) + Math.max(14, H * .028)) + 'px'; }
     centers = chapters.map(c => c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2); }
   addEventListener('resize', layout); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout();
   const ptr = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
   addEventListener('pointermove', e => { ptr.nx = e.clientX / W - .5; ptr.ny = e.clientY / H - .5; ptr.x = ptr.nx * vw; ptr.y = -ptr.ny * vh; }, { passive: true });
   const put = (name, arr) => { const a = geo.attributes[name]; a.array.set(arr); a.needsUpdate = true; };
-  const names = chapters.map(c => c.dataset.form), sets = chapters.map(c => ({ ...SET[c.dataset.form], ...(c.dataset.x ? { x: +c.dataset.x } : {}), ...(c.dataset.s ? { s: +c.dataset.s } : {}), ...(c.dataset.sm ? { sm: +c.dataset.sm } : {}) }));
   const track = chapters.map(c => c.dataset.track ? c.querySelector(c.dataset.track) : null);      // chapters whose form wraps a real element on the page
   /* the page waits as loose dust; the first touch, pointer move or scroll wakes it and the dust gathers into the logo */
   let ready = false, woke = false, moved = 0; const hint = document.getElementById('wake');
@@ -393,7 +398,7 @@ if (renderer) {
     const e = opening ? m * m * (3 - 2 * m) : mixS * mixS * (3 - 2 * mixS), sa = {};
     const fit = wide ? Math.min(1, vh / 3.4) : Math.min(1, vw / 3.1);
     const place = k => { const el = track[k]; if (el) { const r = el.getBoundingClientRect(); return { x: ((r.left + r.width / 2) / W - .5) * vw, y: -((r.top + r.height / 2) / H - .5) * vh, s: r.width / W * vw / 2.6, turn: 0 }; }
-      const st = sets[k]; return { x: wide ? st.x * Math.min(1, vw / 6.4) : 0, y: wide ? 0 : vh * .16, s: wide ? st.s * fit : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), turn: st.turn }; };   // phones: each form is sized to the screen width
+      const st = sets[k]; return { x: wide ? st.x * Math.min(1, vw / 6.4) : 0, y: wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym), s: wide ? st.s * fit : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), turn: st.turn }; };   // phones: each form is sized to the screen width
     const pa = place(i), pb = place(i + 1); sa.x = pa.x; group.position.set(pa.x + (pb.x - pa.x) * e, pa.y + (pb.y - pa.y) * e, 0); group.scale.setScalar(pa.s + (pb.s - pa.s) * e);
     ptr.sx += (ptr.nx - ptr.sx) * .05; ptr.sy += (ptr.ny - ptr.sy) * .05; const turn = pa.turn + (pb.turn - pa.turn) * e;
     pts.rotation.y = Math.sin(t * .22) * turn + ptr.sx * turn * 1.4; pts.rotation.x = Math.cos(t * .17) * turn * .25 + ptr.sy * turn * .7;
