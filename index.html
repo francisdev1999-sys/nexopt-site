@@ -132,6 +132,7 @@
   .shot { position:relative; margin:0 3.2% 0 3.2%; }                             /* no drawn frame: the dust gathers into the screen around it */
   .shot video { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; opacity:0; transition:opacity 1.1s ease; }
   .pj.on .shot video { opacity:1; transition-delay:.45s; }
+  .framed .shot video { opacity:1; transition:none; }                            /* with the dust running, the picture shows only while its monitor is whole (see frame) */
   .rows { list-style:none; border-top:1px solid var(--line); }
   .rows li { display:grid; grid-template-columns:10em minmax(0, 5fr) minmax(0, 5fr); gap:22px; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--line); }
   .rows .nm { font-size:clamp(26px, 3.2vw, 54px); letter-spacing:-.04em; line-height:1; } .rows .nm a { text-decoration:none; } .rows .nm a:hover { opacity:.7; }
@@ -347,7 +348,7 @@ document.querySelectorAll('.pj').forEach(c => { near.observe(c); live.observe(c)
 const stills = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; stills.unobserve(e.target); } }), { rootMargin: '100% 0px' });
 document.querySelectorAll('video[data-poster]').forEach(v => stills.observe(v));
 const tall = new Set(), reading = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tall.add(e.target) : tall.delete(e.target)); document.documentElement.classList.toggle('reading', tall.size > 0); }, { rootMargin: '-12% 0px -70% 0px' });
-document.querySelectorAll('h1, #animation, .wall, .price, .nums, .whead, .apps, #contact').forEach(c => reading.observe(c));
+document.querySelectorAll('h1, .pj, .wall, .price, .nums, .whead, .apps, #contact').forEach(c => reading.observe(c));
 let loud = null; const onWall = new Set(); let settle = 0, rolling = false;
 const playWall = () => { rolling = false; if (still) return; onWall.forEach(v => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); };
 const wait = () => { clearTimeout(settle); settle = setTimeout(playWall, 220); };
@@ -465,13 +466,15 @@ if (renderer) {
     if (!wide && W / H > 1.25) namebox.style.top = Math.round(H / 2 + 1.06 * Math.min(sets[0].s, vh / 3.5) * (H / vh) + 8) + 'px'; else { const st = sets[0], fit0 = wide ? Math.min(1, vh / 3.4) : 1, s0 = wide ? st.s * fit0 : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), y0 = wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym);      // the dust name ends about 1.06 units below the lockup's centre
       namebox.style.top = Math.round(H / 2 - (y0 - 1.06 * s0) * (H / vh) + Math.max(12, H * .022)) + 'px'; }
     centers = chapters.map(mid); }
-  const mid = c => c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2;
+  const mid = c => { const s = c.querySelector('.shot'); if (s) { const r = s.getBoundingClientRect(); return r.top + scrollY + r.height / 2; } return c.getBoundingClientRect().top + scrollY + Math.min(c.offsetHeight, H * 1.5) / 2; };      // a chapter with a recording is centred on the recording
   if ('ResizeObserver' in window) new ResizeObserver(() => { centers = chapters.map(mid); }).observe(document.querySelector('main'));      // late fonts or images move the chapters
   addEventListener('resize', () => { if (document.documentElement.clientWidth !== W || (canvas.clientHeight || innerHeight) !== H) layout(); else centers = chapters.map(mid); }); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout();
   const ptr = { x: 99, y: 99, nx: 0, ny: 0, sx: 0, sy: 0 };
   addEventListener('pointermove', e => { ptr.nx = e.clientX / W - .5; ptr.ny = e.clientY / H - .5; ptr.x = ptr.nx * vw; ptr.y = -ptr.ny * vh; }, { passive: true });
   const put = (name, arr) => { const a = geo.attributes[name]; a.array.set(arr); a.needsUpdate = true; };
   const track = chapters.map(c => c.dataset.track ? c.querySelector(c.dataset.track) : null);      // chapters whose form wraps a real element on the page
+  const shots = chapters.map(c => c.querySelector('.shot')), shown = shots.map(() => -1); document.documentElement.classList.add('framed');
+  const show = (k, o) => { o = Math.round(o * 50) / 50; if (shots[k] && shown[k] !== o) { shown[k] = o; shots[k].style.opacity = o; shots[k].style.visibility = o ? '' : 'hidden'; } };
   /* the page waits as loose dust; the first touch, pointer move or scroll wakes it and the dust gathers into the logo */
   let ready = false, woke = false, moved = 0; const hint = document.getElementById('wake');
   const wake = () => { if (woke) return; woke = true; hint.style.opacity = 0; document.documentElement.classList.add('woke'); if (ready) t0 = performance.now(); };
@@ -487,13 +490,15 @@ if (renderer) {
     requestAnimationFrame(frame); if (!vis) return;
     if (last) { const dt = now - last; if (dt < 120) { acc += dt; nf++; if (nf === 40) { if (acc / nf > 17.6 && dpr > 1) { dpr = Math.max(1, dpr - .25); renderer.setPixelRatio(dpr); layout(); } acc = 0; nf = 0; } } } last = now;
     const t = still ? 0 : now / 1000, yc = scrollY + H / 2; let i = 0; while (i < centers.length - 2 && yc >= centers[i + 1]) i++;
-    const local = clamp((yc - centers[i]) / Math.max(1, centers[i + 1] - centers[i])), m = clamp((local - .22) / .56);          // each form holds around the middle of its chapter
+    const local = clamp((yc - centers[i]) / Math.max(1, centers[i + 1] - centers[i])), h0 = shots[i] ? .4 : .22, h1 = shots[i + 1] ? .4 : .22, m = clamp((local - h0) / (1 - h0 - h1));          // each form holds around the middle of its chapter; a monitor holds longer, until its recording is leaving the window
     /* opening: scattered dust in space draws together into the logo */
     const intro = still ? 1 : t0 ? clamp((now - t0 - 200) / 3200) : 0, opening = intro < 1 && i === 0;
     if (opening) { if (seg !== -2) { seg = -2; const a = FORMS.dust, b = FORMS[names[0]]; put('position', a.p); put('aTo', b.p); put('aC0', a.c); put('aC1', b.c); } mixS = intro * intro * (3 - 2 * intro); }
     else if (i !== seg) { seg = i; const a = FORMS[names[i]], b = FORMS[names[i + 1]]; put('position', a.p); put('aTo', b.p); put('aC0', a.c); put('aC1', b.c); mixS = m; }
     if (!opening) mixS += (m - mixS) * (still ? 1 : .14); mat.uniforms.uMix.value = mixS; mat.uniforms.uTime.value = t;
-    const e = opening ? m * m * (3 - 2 * m) : mixS * mixS * (3 - 2 * mixS), sa = {};
+    /* a monitor never moves off its recording: the picture fades before the form lets go, and returns only once the next form has settled on it */
+    const lo = shots[i] ? .22 : 0, hi = shots[i + 1] ? .78 : 1, q = clamp(((opening ? m : mixS) - lo) / (hi - lo)), e = q * q * (3 - 2 * q), sa = {};
+    for (let k = 0; k < shots.length; k++) if (shots[k]) show(k, opening ? 0 : k === i ? 1 - clamp(mixS / lo) : k === i + 1 ? clamp((mixS - hi) / (1 - hi - .02)) : 0);
     const fit = wide ? Math.min(1, vh / 3.4) : Math.min(1, vw / 3.1);
     const side = !wide && W / H > 1.25; const place = k => { const el = track[k]; if (el) { const r = el.getBoundingClientRect(); return { x: ((r.left + r.width / 2) / W - .5) * vw, y: -((r.top + r.height / 2) / H - .5) * vh, s: r.width / W * vw / 2.6, turn: 0 }; }
       const st = sets[k]; if (side) return { x: st.x ? vw * .24 : 0, y: st.x ? -vh * .04 : 0, s: Math.min(st.s, vh / 3.5), turn: st.turn }; return { x: wide ? st.x * Math.min(1, vw / 6.4) : 0, y: wide ? 0 : vh * (st.ym === undefined ? .16 : st.ym), s: wide ? st.s * fit : st.s * (st.sm || 1) * Math.min(1, vw * .94 / (st.w || 3.1)), turn: st.turn }; };   // phones: each form is sized to the screen width
